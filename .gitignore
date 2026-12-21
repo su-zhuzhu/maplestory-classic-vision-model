@@ -1,0 +1,19 @@
+# 数据与产物（体积大，不入库）
+raw/*
+datasets/*
+artifacts/*
+weights/
+runs/
+*.pt
+*.onnx
+
+# 环境
+.venv/
+__pycache__/
+*.pyc
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
