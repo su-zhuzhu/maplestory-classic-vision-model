@@ -4,7 +4,7 @@
 
 **画面采集 → 帧筛选 → 数据标注 → YOLO 训练 → ONNX 导出**。
 
-模型基于 Ultralytics YOLO（ `yolo26s.pt`），数据集标注 `monster` / `rope` / `ledge_edge`
+模型基于 Ultralytics YOLO（ `yolo26s.pt`），数据集标注 `monster` / `rope`
 
 ## 目录结构
 
@@ -87,7 +87,7 @@ DSW 默认输入输出路径（以 `dsw_train.py` 为例）：
 datasets/v2/yolo            整理后的 YOLO 数据集（原图解压到 datasets/v2/yolo_raw）
 artifacts/v2/v2             训练输出（weights/best.pt）
 artifacts/v2/base.pt        交付权重
-artifacts/v2/mc_vison_v2.onnx  交付 ONNX（opset 12）
+artifacts/v2/mc_vision_v2.onnx  交付 ONNX（opset 12）
 weights/yolo26s.pt          预训练权重缓存
 ```
 
@@ -96,4 +96,4 @@ weights/yolo26s.pt          预训练权重缓存
 ## 版本说明
 
 - **v1**：类别 `monster`、`rope`，交付文件 `artifacts/v1/base.pt`、`artifacts/v1/mc_vison.onnx`
-- **v2（当前）**：新增 `ledge_edge` 等类别，数据集 `datasets/v2`，产物 `artifacts/v2`，ONNX 命名 `mc_vison_v2.onnx`。`dsw_train.py` 中数据/产物路径与交付文件名统一由 `VERSION` 常量控制，升级版本只需改这一处。
+- **v2（当前）**：类别 `monster`、`rope`，输入尺寸 640 × 640，数据集 `datasets/v2`，产物 `artifacts/v2`，ONNX 命名 `mc_vision_v2.onnx`。`dsw_train.py` 中数据/产物路径与交付文件名统一由 `VERSION` 常量控制，升级版本只需改这一处。

@@ -2,7 +2,6 @@
 """
 record_game.py —— 录制游戏画面（启动即自动录制；游戏不在前台自动暂停，回到前台自动继续）
 
-参考 C:\\Web\\maplestory-classic-fsd\\auto_grind\\collect_images.py 编写，
 抓屏核心复用同目录下的 game_capture.py（复制自原项目 vision.py 的 ScreenCapturer）。
 
 录制逻辑：

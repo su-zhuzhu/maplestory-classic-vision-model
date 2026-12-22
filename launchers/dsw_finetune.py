@@ -9,7 +9,7 @@
 
 与 dsw_train.py 的区别：
   * 不下载任何预训练权重，直接把 BASE_MODEL（默认 artifacts/v1/base.pt）作为底模；
-  * 默认用 v2 新数据（新增 ledge_edge 类别），数据集/输出都放在 v2 目录，不覆盖 v1；
+  * 默认用 v2 新数据，数据集/输出都放在 v2 目录，不覆盖 v1；
   * 其余（阿里云 pip 镜像、提前装 onnx / onnxslim / onnxruntime、YOLO_OFFLINE=true、
     cv2 缺 libGL 时换 headless 版）与 dsw_train.py 一致。
 

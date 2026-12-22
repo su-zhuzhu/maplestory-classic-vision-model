@@ -19,7 +19,7 @@
     datasets/v2/yolo            整理后的 YOLO 数据集（原始解压到 datasets/v2/yolo_raw，相对项目根目录）
     artifacts/v2/v02            训练输出（weights/best.pt）
     artifacts/v2/base.pt        权重交付文件
-    artifacts/v2/mc_vison_v2.onnx  ONNX 交付文件
+    artifacts/v2/mc_vision_v2.onnx  ONNX 交付文件
     weights/yolo26s.pt          预训练权重缓存
 
 路径/交付文件名里的版本号统一由下面的 VERSION 常量控制，升版本只改这一处。
@@ -46,11 +46,11 @@ except NameError:  # 直接粘贴到 Notebook 单元格运行时没有 __file__
     PROJECT_ROOT = Path.cwd()
 
 # ==================== 配置（运行前按需修改） ====================
-VERSION = "v2"                                             # 数据/产物版本号：决定 datasets/v2、artifacts/v2、mc_vison_v2.onnx
+VERSION = "v2"                                             # 数据/产物版本号：决定 datasets/v2、artifacts/v2、mc_vision_v2.onnx
 DATA_SRC = Path("/mnt/data/maplestory-classic-vision-data/data.zip")  # 原始数据：data.zip 或已解压目录（DSW 数据盘路径）
 DATASET_DIR = PROJECT_ROOT / "datasets" / VERSION / "yolo" # 整理后的 YOLO 数据集输出目录（images/ labels/ data.yaml）
 PROJECT_DIR = PROJECT_ROOT / "artifacts" / VERSION         # 训练结果根目录（训练输出在 PROJECT_DIR/RUN_NAME）
-OUT_DIR = PROJECT_ROOT / "artifacts" / VERSION             # 交付文件输出目录（base.pt / mc_vison_<VERSION>.onnx）
+OUT_DIR = PROJECT_ROOT / "artifacts" / VERSION             # 交付文件输出目录（base.pt / mc_vision_<VERSION>.onnx）
 RUN_NAME = VERSION                                           # 实验名，区分不同批次的训练结果
 
 MODEL_PATH = None                                          # 预训练权重路径：None = 自动用 WEIGHTS_DIR/yolo26s.pt（没有则下载）；也可填本地 .pt 路径
@@ -74,7 +74,7 @@ CLOSE_MOSAIC = 20                      # 最后多少轮关闭 mosaic 增强，�
 PATIENCE = 25                         # 早停耐心：连续多少轮验证集无提升就提前停止（ultralytics 默认 100，0 = 关闭早停）
 
 PT_NAME = "base.pt"                    # 交付权重文件名（训练完成后复制到 OUT_DIR/PT_NAME）
-ONNX_NAME = f"mc_vison_{VERSION}.onnx"     # 交付 ONNX 文件名（导出后复制到 OUT_DIR/ONNX_NAME）
+ONNX_NAME = f"mc_vision_{VERSION}.onnx"    # 交付 ONNX 文件名（导出后复制到 OUT_DIR/ONNX_NAME）
 ONNX_OPSET = 12                        # ONNX opset 版本（推理端兼容性通常用 12）
 
 PIP_INDEX = "https://mirrors.aliyun.com/pypi/simple/"      # PyPI 镜像地址（DSW 直连官方源慢，默认阿里云）

@@ -7,7 +7,7 @@ Google Colab 单文件微调脚本 —— 以已经训练好的 base.pt 为底�
 
 与 colab_train.py 的区别：
   * 不下载预训练权重，直接把 BASE_MODEL（默认 /content/base.pt）作为底模（需先上传）；
-  * 默认用 v2 新数据（新增 ledge_edge 类别），工作目录单独放在 /content/v2，不覆盖上传的 v1 base.pt；
+  * 默认用 v2 新数据，工作目录单独放在 /content/v2，不覆盖上传的 v1 base.pt；
   * 其余（安装 ultralytics、整理数据、训练参数、导出 ONNX、自动下载）与 colab_train.py 一致。
 
 默认约定：
