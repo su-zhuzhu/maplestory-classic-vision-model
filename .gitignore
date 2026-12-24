@@ -17,3 +17,5 @@ __pycache__/
 .vscode/
 .DS_Store
 Thumbs.db
+upload_hf.py
+fetch_images.py

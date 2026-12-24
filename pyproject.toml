@@ -7,5 +7,15 @@ dependencies = [
     "mss>=9.0",
     "numpy>=1.24",
     "opencv-python>=4.8",
+    "pillow>=10",
+    "rapidocr-onnxruntime>=1.4.4",
     "ultralytics>=8.4",
+    "huggingface-hub>=0.34",
+    "onnxruntime-directml==1.24.4; sys_platform == 'win32'",
 ]
+
+[tool.uv]
+# rapidocr-onnxruntime 声明依赖 onnxruntime（CPU 版），Windows 上用提供 DmlExecutionProvider 的
+# onnxruntime-directml 替代，避免 uv sync 把 DirectML 版重置回 CPU 版。
+override-dependencies = ["onnxruntime; sys_platform != 'win32'"]
+
